@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ufs_deep_blue">#0D2B5E</color>
+    <color name="ufs_royal_blue">#1E4A8A</color>
+    <color name="ufs_light_blue">#E6ECF5</color>
+    <color name="ufs_cool_grey">#6B7280</color>
+    <color name="ufs_cherry">#8E1C2E</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
