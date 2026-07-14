@@ -1,5 +1,6 @@
 package com.lsagwityi.kcaa
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -7,6 +8,8 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import android.text.Editable
+import android.text.TextWatcher
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -19,6 +22,8 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var btnCreateAccount: Button
     private lateinit var txtLogin: TextView
     private lateinit var registerScrollView: ScrollView
+    private lateinit var edtPassword: EditText
+    private lateinit var edtConfirmPassword: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,26 +38,41 @@ class RegisterActivity : AppCompatActivity() {
         btnCreateAccount = findViewById(R.id.btnCreateAccount)
         txtLogin = findViewById(R.id.txtLogin)
         registerScrollView= findViewById(R.id.registerScrollView)
+        edtPassword = findViewById(R.id.edtPassword)
+        edtConfirmPassword = findViewById(R.id.edtConfirmPassword)
 
         btnCreateAccount.setOnClickListener {
             registerStudent()
         }
 
         txtLogin.setOnClickListener {
-            Toast.makeText(this, "Login page will open later", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
         }
         setupSmoothInputScrolling()
+
+        edtStudentEmail.addTextChangedListener(object : TextWatcher {
+
+            override fun beforeTextChanged(
+                s: CharSequence?, start: Int, count: Int, after: Int
+            ) {}
+            override fun onTextChanged(
+                s: CharSequence?, start: Int, before: Int, count: Int
+            ) {}
+            override fun afterTextChanged(s: Editable?) {
+                val email = s.toString()
+                val pattern = Regex("^\\d{10}@ufs4life\\.ac\\.za$")
+
+                if (email.isNotEmpty() && !pattern.matches(email)) {
+                    edtStudentEmail.error = "Use format:xxxxxxxxxx@ufs4life.ac.za"
+                }
+            }
+        })
     }
     private fun setupSmoothInputScrolling() {
-        val inputFields = listOf(
-            edtName,
-            edtSurname,
-            edtStudentNumber,
-            edtStudentEmail,
-            edtIdNumber,
-            edtLocation
+        val inputFields = listOf(edtName, edtSurname, edtStudentNumber, edtStudentEmail,
+            edtIdNumber, edtLocation, edtPassword, edtConfirmPassword
         )
-
         inputFields.forEach { editText ->
             editText.setOnFocusChangeListener { view, hasFocus ->
                 if (hasFocus) {
@@ -70,6 +90,8 @@ class RegisterActivity : AppCompatActivity() {
         val studentEmail = edtStudentEmail.text.toString().trim()
         val idNumber = edtIdNumber.text.toString().trim()
         val location = edtLocation.text.toString().trim()
+        val password = edtPassword.text.toString().trim()
+        val confirmPassword = edtConfirmPassword.text.toString().trim()
 
         if (name.isEmpty()) {
             edtName.error = "Name is required"
@@ -106,7 +128,79 @@ class RegisterActivity : AppCompatActivity() {
             edtLocation.requestFocus()
             return
         }
+        val studentEmailPattern = Regex("^\\d{10}@ufs4life\\.ac\\.za$")
 
-        Toast.makeText(this, "Registration details captured successfully", Toast.LENGTH_LONG).show()
+        if (!studentEmailPattern.matches(studentEmail)) {
+            edtStudentEmail.error = "Email must be 10 digits followed by @ufs4life.ac.za"
+            edtStudentEmail.requestFocus()
+            return
+        }
+        val emailStudentNumber = studentEmail.substringBefore("@")
+
+        if (studentNumber != emailStudentNumber) {
+            edtStudentEmail.error = "Email must start with your student number"
+            edtStudentEmail.requestFocus()
+            return
+        }
+        if (studentNumber.length != 10) {
+            edtStudentNumber.error = "Student number must be 10 digits"
+            edtStudentNumber.requestFocus()
+            return
+        }
+
+        if (idNumber.length != 13) {
+            edtIdNumber.error = "ID number must be 13 digits"
+            edtIdNumber.requestFocus()
+            return
+        }
+
+        if (password.isEmpty()) {
+            edtPassword.error = "Password is required"
+            edtPassword.requestFocus()
+            return
+        }
+
+        if (password.length < 6) {
+            edtPassword.error = "Password must be at least 6 characters"
+            edtPassword.requestFocus()
+            return
+        }
+        val passwordPattern = Regex("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d).{6,}$")
+
+        if (!passwordPattern.matches(password)) {
+            edtPassword.error = "Password must include uppercase, lowercase, and a number"
+            edtPassword.requestFocus()
+            return
+        }
+
+        if (confirmPassword.isEmpty()) {
+            edtConfirmPassword.error = "Please confirm your password"
+            edtConfirmPassword.requestFocus()
+            return
+        }
+
+        if (password != confirmPassword) {
+            edtConfirmPassword.error = "Passwords do not match"
+            edtConfirmPassword.requestFocus()
+            return
+        }
+
+        val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
+
+        sharedPreferences.edit()
+            .putString("registeredEmail", studentEmail)
+            .putString("registeredPassword", password)
+            .putString("studentName", name)
+            .putString("studentSurname", surname)
+            .putString("studentNumber", studentNumber)
+            .putString("studentLocation", location)
+            .putBoolean("hasRegistered", true)
+            .commit()
+
+        Toast.makeText(this, "Account created successfully. Please log in.", Toast.LENGTH_LONG).show()
+
+        val intent = Intent(this, LoginActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 }

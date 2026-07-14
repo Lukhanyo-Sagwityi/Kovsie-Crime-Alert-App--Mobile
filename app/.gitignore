@@ -9,8 +9,18 @@
 /.idea/assetWizardSettings.xml
 .DS_Store
 /build
+app/build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
-app/build
+
+# Project documentation - do not push to GitHub
+2_Documentation*/
+*.doc
+*.docx
+*.pdf
+*.ppt
+*.pptx
+*.drawio
+~$*
