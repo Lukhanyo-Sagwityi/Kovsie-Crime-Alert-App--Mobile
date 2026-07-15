@@ -10,7 +10,7 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 
-class KcaaSafetyService : Service() {
+class SafetyService : Service() {
     private val channelId = "kcaa_safety_channel"
     private val notificationId = 1001
     override fun onCreate() {

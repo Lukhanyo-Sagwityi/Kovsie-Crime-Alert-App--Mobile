@@ -21,8 +21,6 @@ class HomeActivity : AppCompatActivity() {
         btnCrimeMap = findViewById(R.id.btnCrimeMap)
         btnPanic = findViewById(R.id.btnPanic)
         txtLogout = findViewById(R.id.txtLogout)
-        txtLogout = findViewById(R.id.txtLogout)
-
         txtWelcome = findViewById(R.id.txtWelcome)
 
         val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
@@ -45,6 +43,8 @@ class HomeActivity : AppCompatActivity() {
             sharedPreferences.edit()
                 .putBoolean("isLoggedIn", false)
                 .commit()
+
+            KcaaNotificationHelper.cancelSafetyNotification(this)
 
             val intent = Intent(this, LoginActivity::class.java)
             startActivity(intent)
