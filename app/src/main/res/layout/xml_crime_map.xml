@@ -34,6 +34,13 @@
         android:textSize="16sp"
         android:layout_marginTop="6dp"
         android:layout_marginBottom="16dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tap a hotspot marker to view safety advice for that area."
+        android:textColor="@color/ufs_deep_blue"
+        android:textSize="14sp"
+        android:layout_marginBottom="12dp" />
 
     <org.osmdroid.views.MapView
         android:id="@+id/osmMap"
@@ -73,5 +80,15 @@
             android:textStyle="bold" />
 
     </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Safety notice: Hotspot areas are based on reported or verified incidents. If you feel unsafe, use the Panic Button immediately."
+        android:textColor="@color/ufs_deep_blue"
+        android:textSize="13sp"
+        android:lineSpacingExtra="4dp"
+        android:background="@color/white"
+        android:padding="12dp"
+        android:layout_marginTop="10dp" />x`
 
 </LinearLayout>

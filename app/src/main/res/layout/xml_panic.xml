@@ -56,11 +56,23 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Press the emergency button below to send an alert to UFS security. The real version will send your live GPS location to the web dashboard."
+            android:text="Press the emergency button below to prepare a panic alert with your student details and GPS location."
             android:textColor="@color/ufs_cool_grey"
             android:textSize="16sp"
             android:gravity="center"
-            android:layout_marginBottom="32dp" />
+            android:lineSpacingExtra="4dp"
+            android:layout_marginBottom="18dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Shortcut: You can also hold the volume button for 3 seconds while this screen is open."
+            android:textColor="@color/ufs_deep_blue"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginBottom="28dp" />
 
         <Button
             android:id="@+id/btnSendPanic"
@@ -77,7 +89,7 @@
             android:id="@+id/txtPanicStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Status: No alert sent"
+            android:text="Status: Ready"
             android:textColor="@color/ufs_cool_grey"
             android:textSize="16sp"
             android:gravity="center"
