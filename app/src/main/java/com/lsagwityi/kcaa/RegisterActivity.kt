@@ -46,8 +46,10 @@ class RegisterActivity : AppCompatActivity() {
         }
 
         txtLogin.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
+            val intent = Intent(this@RegisterActivity, LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
+            finish()
         }
         setupSmoothInputScrolling()
 
@@ -185,22 +187,56 @@ class RegisterActivity : AppCompatActivity() {
             return
         }
 
-        val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
+        btnCreateAccount.isEnabled = false
 
-        sharedPreferences.edit()
-            .putString("registeredEmail", studentEmail)
-            .putString("registeredPassword", password)
-            .putString("studentName", name)
-            .putString("studentSurname", surname)
-            .putString("studentNumber", studentNumber)
-            .putString("studentLocation", location)
-            .putBoolean("hasRegistered", true)
-            .commit()
+        val request = RegisterStudentRequest(
+            studentNumber = studentNumber,
+            firstName = name,
+            surname = surname,
+            studentEmail = studentEmail,
+            idNumber = idNumber,
+            residenceLocation = location,
+            password = password
+        )
 
-        Toast.makeText(this, "Account created successfully. Please log in.", Toast.LENGTH_LONG).show()
+        ApiClient.apiService.registerStudent(request).enqueue(object : retrofit2.Callback<Any> {
+            override fun onResponse(
+                call: retrofit2.Call<Any>,
+                response: retrofit2.Response<Any>
+            ) {
+                btnCreateAccount.isEnabled = true
 
-        val intent = Intent(this, LoginActivity::class.java)
-        startActivity(intent)
-        finish()
+                if (response.isSuccessful) {
+                    Toast.makeText(
+                        this@RegisterActivity,
+                        "Account created successfully. Please log in.",
+                        Toast.LENGTH_LONG
+                    ).show()
+
+                    val intent = Intent(this@RegisterActivity, LoginActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this@RegisterActivity,
+                        "Registration failed. Email or student number may already exist.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+
+            override fun onFailure(
+                call: retrofit2.Call<Any>,
+                t: Throwable
+            ) {
+                btnCreateAccount.isEnabled = true
+
+                Toast.makeText(
+                    this@RegisterActivity,
+                    "Connection failed: ${t.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        })
     }
 }

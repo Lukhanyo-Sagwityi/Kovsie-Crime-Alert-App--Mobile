@@ -13,6 +13,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat.startActivity
 
 
 class LoginActivity : AppCompatActivity() {
@@ -43,7 +44,8 @@ class LoginActivity : AppCompatActivity() {
 
         if (isLoggedIn) {
             KcaaNotificationHelper.showSafetyNotification(this)
-            val intent = Intent(this, HomeActivity::class.java)
+            val intent = Intent(this@LoginActivity, HomeActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             finish()
             return
@@ -100,39 +102,67 @@ class LoginActivity : AppCompatActivity() {
             edtLoginPassword.requestFocus()
             return
         }
-        val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
+        btnLogin.isEnabled = false
 
-        val hasRegistered = sharedPreferences.getBoolean("hasRegistered", false)
-        val registeredEmail = sharedPreferences.getString("registeredEmail", "")
-        val registeredPassword = sharedPreferences.getString("registeredPassword", "")
+        val request = LoginStudentRequest(
+            studentEmail = email,
+            password = password
+        )
 
-        if (!hasRegistered) {
-            Toast.makeText(this, "No account found. Please register first.", Toast.LENGTH_LONG).show()
-            return
-        }
+        ApiClient.apiService.loginStudent(request).enqueue(object : retrofit2.Callback<AuthResponse> {
+            override fun onResponse(
+                call: retrofit2.Call<AuthResponse>,
+                response: retrofit2.Response<AuthResponse>
+            ) {
+                btnLogin.isEnabled = true
 
-        if (email != registeredEmail) {
-            edtLoginEmail.error = "This email is not registered"
-            edtLoginEmail.requestFocus()
-            return
-        }
+                if (response.isSuccessful && response.body() != null) {
+                    val loginResponse = response.body()!!
 
-        if (password != registeredPassword) {
-            edtLoginPassword.error = "Incorrect password"
-            edtLoginPassword.requestFocus()
-            return
-        }
+                    val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
 
-        Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show()
+                    sharedPreferences.edit()
+                        .putBoolean("isLoggedIn", true)
+                        .putString("authToken", loginResponse.token)
+                        .putInt("studentId", loginResponse.userId)
+                        .putString("registeredEmail", loginResponse.email)
+                        .putString("studentName", loginResponse.fullName)
+                        .putString("studentRole", loginResponse.role)
+                        .commit()
 
-        sharedPreferences.edit()
-            .putBoolean("isLoggedIn", true)
-            .commit()
-        KcaaNotificationHelper.showSafetyNotification(this)
+                    Toast.makeText(
+                        this@LoginActivity,
+                        "Login successful",
+                        Toast.LENGTH_SHORT
+                    ).show()
 
-        val intent = Intent(this, HomeActivity::class.java)
-        startActivity(intent)
-        finish()
+                    KcaaNotificationHelper.showSafetyNotification(this@LoginActivity)
+
+                    val intent = Intent(this@LoginActivity, HomeActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this@LoginActivity,
+                        "Invalid email or password.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+
+            override fun onFailure(
+                call: retrofit2.Call<AuthResponse>,
+                t: Throwable
+            ) {
+                btnLogin.isEnabled = true
+
+                Toast.makeText(
+                    this@LoginActivity,
+                    "Connection failed: ${t.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        })
 
     }
     private fun requestNotificationPermissionIfNeeded() {

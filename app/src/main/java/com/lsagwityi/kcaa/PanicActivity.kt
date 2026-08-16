@@ -2,6 +2,7 @@ package com.lsagwityi.kcaa
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
 import android.os.Bundle
@@ -31,6 +32,7 @@ class PanicActivity : AppCompatActivity() {
 
     private var isHoldingVolumeButton = false
     private var panicAlreadyTriggered = false
+    private var isSendingPanicAlert = false
 
     private val locationPermissionRequestCode = 2001
 
@@ -41,6 +43,17 @@ class PanicActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
+        val isLoggedIn = sharedPreferences.getBoolean("isLoggedIn", false)
+        val token = sharedPreferences.getString("authToken", "")
+
+        if (!isLoggedIn || token.isNullOrEmpty()) {
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            finish()
+            return
+        }
         super.onCreate(savedInstanceState)
         setContentView(R.layout.xml_panic)
 
@@ -134,6 +147,14 @@ class PanicActivity : AppCompatActivity() {
     }
 
     private fun triggerPanicAlert(triggerMethod: String) {
+        if (isSendingPanicAlert) {
+            Toast.makeText(
+                this,
+                "Panic alert is already being sent.",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
         panicAlreadyTriggered = true
         isHoldingVolumeButton = false
         handler.removeCallbacks(panicRunnable)
@@ -177,41 +198,76 @@ class PanicActivity : AppCompatActivity() {
 
     private fun preparePanicAlert(triggerMethod: String, currentLocation: Location?) {
         val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
+        val token = sharedPreferences.getString("authToken", "")
 
-        val studentName = sharedPreferences.getString("studentName", "Unknown")
-        val studentSurname = sharedPreferences.getString("studentSurname", "Unknown")
-        val studentNumber = sharedPreferences.getString("studentNumber", "Unknown")
-        val studentEmail = sharedPreferences.getString("registeredEmail", "Unknown")
-        val studentLocation = sharedPreferences.getString("studentLocation", "Unknown")
+        if (token.isNullOrEmpty()) {
+            txtPanicStatus.text = "Status: You must log in before sending a panic alert"
 
-        txtPanicStatus.text = "Status: Emergency alert triggered"
+            Toast.makeText(
+                this,
+                "Please log in again before sending a panic alert.",
+                Toast.LENGTH_LONG
+            ).show()
 
-        val alertMessage = if (currentLocation != null) {
-            """
-            Panic Alert Prepared
-            
-            Student: $studentName $studentSurname
-            Student No: $studentNumber
-            Email: $studentEmail
-            Residence/Location: $studentLocation
-            Trigger: $triggerMethod
-            Latitude: ${currentLocation.latitude}
-            Longitude: ${currentLocation.longitude}
-            """.trimIndent()
-        } else {
-            """
-            Panic Alert Prepared
-            
-            Student: $studentName $studentSurname
-            Student No: $studentNumber
-            Email: $studentEmail
-            Residence/Location: $studentLocation
-            Trigger: $triggerMethod
-            GPS: Current location unavailable
-            """.trimIndent()
+            return
         }
+        isSendingPanicAlert = true
+        btnSendPanic.isEnabled = false
 
-        Toast.makeText(this, alertMessage, Toast.LENGTH_LONG).show()
+        txtPanicStatus.text = "Status: Sending emergency alert..."
+
+        val request = CreatePanicAlertRequest(
+            latitude = currentLocation?.latitude,
+            longitude = currentLocation?.longitude,
+            triggerMethod = triggerMethod
+        )
+
+        ApiClient.apiService.createPanicAlert(
+            authorizationHeader = "Bearer $token",
+            request = request
+        ).enqueue(object : retrofit2.Callback<Any> {
+            override fun onResponse(
+                call: retrofit2.Call<Any>,
+                response: retrofit2.Response<Any>
+            ) {
+                isSendingPanicAlert = false
+                btnSendPanic.isEnabled = true
+
+                if (response.isSuccessful) {
+                    txtPanicStatus.text = "Status: Emergency alert sent successfully"
+
+                    Toast.makeText(
+                        this@PanicActivity,
+                        "Emergency alert sent to campus security.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                } else {
+                    txtPanicStatus.text = "Status: Failed to send alert"
+
+                    Toast.makeText(
+                        this@PanicActivity,
+                        "Failed to send panic alert. Error: ${response.code()}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+
+            override fun onFailure(
+                call: retrofit2.Call<Any>,
+                t: Throwable
+            ) {
+                isSendingPanicAlert = false
+                btnSendPanic.isEnabled = true
+
+                txtPanicStatus.text = "Status: Connection failed"
+
+                Toast.makeText(
+                    this@PanicActivity,
+                    "Connection failed: ${t.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        })
     }
 
     override fun onDestroy() {

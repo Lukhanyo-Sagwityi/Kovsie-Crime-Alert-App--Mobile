@@ -1,5 +1,8 @@
 package com.lsagwityi.kcaa
 
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -14,8 +17,22 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var txtWelcome: TextView
     private lateinit var txtLogout: TextView
 
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val sharedPreference = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
+        val isLoggedIn = sharedPreference.getBoolean("isLoggedIn", false)
+        val token = sharedPreference.getString("authToken", "")
+
+        if (!isLoggedIn || token.isNullOrEmpty()) {
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            finish()
+            return
+        }
         setContentView(R.layout.xml_homepage)
 
         btnCrimeMap = findViewById(R.id.btnCrimeMap)
@@ -40,13 +57,15 @@ class HomeActivity : AppCompatActivity() {
 
         txtLogout.setOnClickListener {
             val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
+
             sharedPreferences.edit()
-                .putBoolean("isLoggedIn", false)
+                .clear()
                 .commit()
 
             KcaaNotificationHelper.cancelSafetyNotification(this)
 
             val intent = Intent(this, LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             finish()
         }

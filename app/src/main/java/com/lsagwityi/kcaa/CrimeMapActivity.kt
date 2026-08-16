@@ -1,5 +1,6 @@
 package com.lsagwityi.kcaa
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -13,6 +14,7 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
+import android.widget.Toast
 
 class CrimeMapActivity : AppCompatActivity() {
 
@@ -21,6 +23,17 @@ class CrimeMapActivity : AppCompatActivity() {
     private lateinit var myLocationOverlay: MyLocationNewOverlay
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
+        val isLoggedIn = sharedPreferences.getBoolean("isLoggedIn", false)
+        val token = sharedPreferences.getString("authToken", "")
+
+        if (!isLoggedIn || token.isNullOrEmpty()) {
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            finish()
+            return
+        }
         super.onCreate(savedInstanceState)
 
         Configuration.getInstance().load(
@@ -38,7 +51,7 @@ class CrimeMapActivity : AppCompatActivity() {
         }
 
         setupMap()
-        addHotspotMarkers()
+        loadHotspotsFromApi()
     }
 
     private fun setupMap() {
@@ -58,40 +71,50 @@ class CrimeMapActivity : AppCompatActivity() {
         myLocationOverlay.enableMyLocation()
         osmMap.overlays.add(myLocationOverlay)
     }
-    private fun addHotspotMarkers() {
-        val hotspots = listOf(
-            Hotspot(
-                title = "High Risk Area",
-                description = "High number of reported incidents. Avoid travelling alone.",
-                latitude = -28.5364,
-                longitude = 28.8154,
-                riskLevel = "HIGH"
-            ),
-            Hotspot(
-                title = "Medium Risk Area",
-                description = "Some incidents reported. Use caution.",
-                latitude = -28.5400,
-                longitude = 28.8200,
-                riskLevel = "MEDIUM"
-            ),
-            Hotspot(
-                title = "Low Risk Area",
-                description = "Lower incident activity reported.",
-                latitude = -28.5320,
-                longitude = 28.8100,
-                riskLevel = "LOW"
-            )
-        )
+    private fun loadHotspotsFromApi() {
+        ApiClient.apiService.getActiveHotspots().enqueue(object : retrofit2.Callback<List<ApiHotspot>> {
+            override fun onResponse(
+                call: retrofit2.Call<List<ApiHotspot>>,
+                response: retrofit2.Response<List<ApiHotspot>>
+            ) {
+                if (response.isSuccessful) {
+                    val hotspots = response.body() ?: emptyList()
 
-        hotspots.forEach { hotspot ->
-            addMarker(
-                title = hotspot.title,
-                description = hotspot.description,
-                latitude = hotspot.latitude,
-                longitude = hotspot.longitude,
-                riskLevel = hotspot.riskLevel
-            )
-        }
+                    hotspots.forEach { hotspot ->
+                        addMarker(
+                            title = hotspot.title,
+                            description = hotspot.description,
+                            latitude = hotspot.latitude,
+                            longitude = hotspot.longitude,
+                            riskLevel = hotspot.riskLevel
+                        )
+                    }
+
+                    Toast.makeText(
+                        this@CrimeMapActivity,
+                        "Loaded ${hotspots.size} active hotspots.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    Toast.makeText(
+                        this@CrimeMapActivity,
+                        "Failed to load hotspots. Error: ${response.code()}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+
+            override fun onFailure(
+                call: retrofit2.Call<List<ApiHotspot>>,
+                t: Throwable
+            ) {
+                Toast.makeText(
+                    this@CrimeMapActivity,
+                    "Connection failed: ${t.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        })
     }
 
     private fun addMarker(
