@@ -137,6 +137,13 @@ class LoginActivity : AppCompatActivity() {
                     ).show()
 
                     KcaaNotificationHelper.showSafetyNotification(this@LoginActivity)
+                    val serviceIntent = Intent(this@LoginActivity, SafetyService::class.java)
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        startForegroundService(serviceIntent)
+                    } else {
+                        startService(serviceIntent)
+                    }
 
                     val intent = Intent(this@LoginActivity, HomeActivity::class.java)
                     startActivity(intent)
@@ -151,14 +158,13 @@ class LoginActivity : AppCompatActivity() {
             }
 
             override fun onFailure(
-                call: retrofit2.Call<AuthResponse>,
-                t: Throwable
+                call: retrofit2.Call<AuthResponse>, t: Throwable
             ) {
                 btnLogin.isEnabled = true
 
                 Toast.makeText(
                     this@LoginActivity,
-                    "Connection failed: ${t.message}",
+                    "Unable to connect to KCAA right now. Please check your internet connection and try again.",
                     Toast.LENGTH_LONG
                 ).show()
             }

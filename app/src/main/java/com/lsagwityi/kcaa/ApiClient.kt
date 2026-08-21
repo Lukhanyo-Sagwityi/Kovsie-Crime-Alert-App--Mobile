@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object ApiClient {
 
-    private const val BASE_URL = "http://196.254.162.116:5000/api/"
+    private const val BASE_URL = "http://196.254.163.184:5000/api/"
 
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
@@ -18,11 +18,8 @@ object ApiClient {
         .build()
 
     val apiService: KcaaApiService by lazy {
-        Retrofit.Builder()
-            .baseUrl(BASE_URL)
-            .client(httpClient)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-            .create(KcaaApiService::class.java)
+        Retrofit.Builder().baseUrl(BASE_URL)
+            .client(httpClient).addConverterFactory(GsonConverterFactory.create())
+            .build().create(KcaaApiService::class.java)
     }
 }

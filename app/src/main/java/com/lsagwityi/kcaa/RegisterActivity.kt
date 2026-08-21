@@ -233,7 +233,7 @@ class RegisterActivity : AppCompatActivity() {
 
                 Toast.makeText(
                     this@RegisterActivity,
-                    "Connection failed: ${t.message}",
+                    "Unable to create your account right now. Please check your internet connection and try again.",
                     Toast.LENGTH_LONG
                 ).show()
             }

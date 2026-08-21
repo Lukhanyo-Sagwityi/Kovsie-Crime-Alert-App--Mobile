@@ -256,14 +256,11 @@ class PanicActivity : AppCompatActivity() {
                 call: retrofit2.Call<Any>,
                 t: Throwable
             ) {
-                isSendingPanicAlert = false
-                btnSendPanic.isEnabled = true
-
-                txtPanicStatus.text = "Status: Connection failed"
+                txtPanicStatus.text = "Status: Unable to send alert"
 
                 Toast.makeText(
                     this@PanicActivity,
-                    "Connection failed: ${t.message}",
+                    "Unable to send panic alert right now. Please call campus security directly if you are in danger.",
                     Toast.LENGTH_LONG
                 ).show()
             }
