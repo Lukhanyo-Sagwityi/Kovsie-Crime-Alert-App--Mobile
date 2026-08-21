@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ufs_deep_blue">#0D2B5E</color>
-    <color name="ufs_royal_blue">#1E4A8A</color>
-    <color name="ufs_light_blue">#E6ECF5</color>
-    <color name="ufs_cool_grey">#6B7280</color>
-    <color name="ufs_cherry">#8E1C2E</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="kcaa_primary">#1E3A8A</color>
+    <color name="kcaa_secondary">#0F172A</color>
+    <color name="kcaa_accent">#DC2626</color>
+
+    <color name="kcaa_background">#F8FAFC</color>
+    <color name="kcaa_card">#FFFFFF</color>
+    <color name="kcaa_text_dark">#0F172A</color>
+    <color name="kcaa_text_muted">#64748B</color>
+    <color name="kcaa_border">#CBD5E1</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <color name="ufs_deep_blue">#1E3A8A</color>
+    <color name="ufs_royal_blue">#1E3A8A</color>
+    <color name="ufs_cherry">#DC2626</color>
+    <color name="ufs_light_blue">#F8FAFC</color>
+    <color name="ufs_cool_grey">#64748B</color>
 </resources>

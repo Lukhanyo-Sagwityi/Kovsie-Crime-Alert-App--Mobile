@@ -3,36 +3,39 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/ufs_light_blue"
+    android:background="@color/kcaa_secondary"
     android:padding="24dp">
 
     <TextView
         android:id="@+id/txtBackHome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="← Back to Dashboard"
-        android:textColor="@color/ufs_deep_blue"
+        android:text="Back to Dashboard"
+        android:textColor="@color/white"
         android:textSize="16sp"
         android:textStyle="bold"
+        android:padding="8dp"
         android:layout_marginTop="16dp"
         android:layout_marginBottom="24dp" />
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Emergency Alert"
-        android:textColor="@color/ufs_deep_blue"
+        android:textAlignment="center"
+        android:textColor="@color/white"
         android:textSize="30sp"
         android:textStyle="bold" />
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Use only when you are in immediate danger"
-        android:textColor="@color/ufs_cool_grey"
-        android:textSize="16sp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="28dp" />
+        android:text="Use this feature only when you are in immediate danger and need campus security assistance."
+        android:textColor="@color/kcaa_border"
+        android:textSize="15sp"
+        android:lineSpacingExtra="4dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="24dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -40,41 +43,32 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:gravity="center"
-        android:background="@color/white"
+        android:background="@drawable/bg_kcaa_card"
         android:padding="24dp"
-        android:elevation="6dp">
+        android:elevation="8dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="PANIC BUTTON"
-            android:textColor="@color/ufs_cherry"
+            android:text="Panic Button"
+            android:textColor="@color/kcaa_accent"
             android:textSize="26sp"
             android:textStyle="bold"
+            android:gravity="center"
             android:layout_marginBottom="12dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Press the emergency button below to prepare a panic alert with your student details and GPS location."
-            android:textColor="@color/ufs_cool_grey"
-            android:textSize="16sp"
-            android:gravity="center"
-            android:lineSpacingExtra="4dp"
-            android:layout_marginBottom="18dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Shortcut: You can also hold the volume button for 3 seconds while this screen is open."
-            android:textColor="@color/ufs_deep_blue"
+            android:text="Shortcut: Hold a volume button for 3 seconds while this screen is open."
+            android:textColor="@color/kcaa_text_dark"
             android:textSize="15sp"
             android:textStyle="bold"
             android:gravity="center"
             android:lineSpacingExtra="4dp"
             android:layout_marginBottom="28dp" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnSendPanic"
             android:layout_width="220dp"
             android:layout_height="220dp"
@@ -83,14 +77,14 @@
             android:textColor="@color/white"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:backgroundTint="@color/ufs_cherry" />
+            android:background="@drawable/bg_kcaa_accent_button" />
 
         <TextView
             android:id="@+id/txtPanicStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Status: Ready"
-            android:textColor="@color/ufs_cool_grey"
+            android:textColor="@color/kcaa_text_muted"
             android:textSize="16sp"
             android:gravity="center"
             android:layout_marginTop="28dp" />

@@ -1,152 +1,213 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/registerScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ufs_light_blue"
+    android:background="@color/kcaa_secondary"
     android:fillViewport="true"
-    android:id="@+id/registerScrollView"
-    >
+    android:clipToPadding="false"
+    android:paddingBottom="32dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center_horizontal"
         android:padding="24dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="KCAA SAFETY"
-            android:textColor="@color/ufs_deep_blue"
-            android:textSize="24sp"
+            android:text="KCAA"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="32sp"
             android:textStyle="bold"
             android:layout_marginTop="24dp" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Safer Campus, Stronger Community"
-            android:textColor="@color/ufs_royal_blue"
+            android:textAlignment="center"
+            android:text="KOVSIE Crime Alert Application"
+            android:textColor="@color/kcaa_border"
             android:textSize="14sp"
             android:layout_marginTop="4dp" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Create Account"
-            android:textColor="@color/ufs_deep_blue"
-            android:textSize="32sp"
+            android:text="Create Student Account"
+            android:textColor="@color/white"
+            android:textSize="28sp"
             android:textStyle="bold"
-            android:layout_marginTop="28dp" />
+            android:layout_marginTop="32dp" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Join KCAA Safety"
-            android:textColor="@color/ufs_cool_grey"
-            android:textSize="16sp"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="24dp" />
+            android:text="Register with your UFS student details to access campus safety features."
+            android:textColor="@color/kcaa_border"
+            android:textSize="15sp"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@color/white"
+            android:background="@drawable/bg_kcaa_card"
             android:padding="20dp"
-            android:elevation="6dp">
+            android:elevation="8dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Personal Details"
+                android:textColor="@color/kcaa_text_dark"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="14dp" />
 
             <EditText
                 android:id="@+id/edtName"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:hint="Enter your name"
+                android:layout_height="54dp"
+                android:hint="First name"
                 android:inputType="textPersonName"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
+                android:singleLine="true"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/kcaa_text_dark"
+                android:textColorHint="@color/kcaa_text_muted"
+                android:background="@drawable/bg_kcaa_input"
                 android:layout_marginBottom="12dp" />
 
             <EditText
                 android:id="@+id/edtSurname"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:hint="Enter your surname"
+                android:layout_height="54dp"
+                android:hint="Surname"
                 android:inputType="textPersonName"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
+                android:singleLine="true"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/kcaa_text_dark"
+                android:textColorHint="@color/kcaa_text_muted"
+                android:background="@drawable/bg_kcaa_input"
                 android:layout_marginBottom="12dp" />
 
             <EditText
                 android:id="@+id/edtStudentNumber"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:hint="Enter your student number"
+                android:layout_height="54dp"
+                android:hint="Student number"
                 android:inputType="number"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
+                android:maxLength="10"
+                android:singleLine="true"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/kcaa_text_dark"
+                android:textColorHint="@color/kcaa_text_muted"
+                android:background="@drawable/bg_kcaa_input"
                 android:layout_marginBottom="12dp" />
 
             <EditText
                 android:id="@+id/edtStudentEmail"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:hint="Enter your student email"
+                android:layout_height="54dp"
+                android:hint="Student email"
                 android:inputType="textEmailAddress"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
+                android:singleLine="true"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/kcaa_text_dark"
+                android:textColorHint="@color/kcaa_text_muted"
+                android:background="@drawable/bg_kcaa_input"
                 android:layout_marginBottom="12dp" />
 
             <EditText
                 android:id="@+id/edtIdNumber"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:hint="Enter your ID number"
+                android:layout_height="54dp"
+                android:hint="ID number"
                 android:inputType="number"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
+                android:maxLength="13"
+                android:singleLine="true"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/kcaa_text_dark"
+                android:textColorHint="@color/kcaa_text_muted"
+                android:background="@drawable/bg_kcaa_input"
                 android:layout_marginBottom="12dp" />
 
             <EditText
                 android:id="@+id/edtLocation"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:hint="Enter your location or residence"
+                android:layout_height="54dp"
+                android:hint="Residence or location"
                 android:inputType="text"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginBottom="12dp" />
+                android:singleLine="true"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/kcaa_text_dark"
+                android:textColorHint="@color/kcaa_text_muted"
+                android:background="@drawable/bg_kcaa_input"
+                android:layout_marginBottom="18dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Security Details"
+                android:textColor="@color/kcaa_text_dark"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="14dp" />
+
             <EditText
                 android:id="@+id/edtPassword"
+                android:drawableEnd="@android:drawable/ic_menu_view"
+                android:drawablePadding="12dp"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="54dp"
                 android:hint="Create password"
                 android:inputType="textPassword"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
+                android:singleLine="true"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/kcaa_text_dark"
+                android:textColorHint="@color/kcaa_text_muted"
+                android:background="@drawable/bg_kcaa_input"
                 android:layout_marginBottom="12dp" />
 
             <EditText
                 android:id="@+id/edtConfirmPassword"
+                android:drawableEnd="@android:drawable/ic_menu_view"
+                android:drawablePadding="12dp"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="54dp"
                 android:hint="Confirm password"
                 android:inputType="textPassword"
-                android:padding="12dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginBottom="20dp" />
+                android:singleLine="true"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/kcaa_text_dark"
+                android:textColorHint="@color/kcaa_text_muted"
+                android:background="@drawable/bg_kcaa_input"
+                android:layout_marginBottom="18dp" />
 
-            <Button
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnCreateAccount"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="54dp"
                 android:text="Create Account"
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="@color/white"
-                android:backgroundTint="@color/ufs_deep_blue" />
+                android:background="@drawable/bg_kcaa_primary_button"
+                android:layout_marginTop="4dp" />
 
         </LinearLayout>
 
@@ -155,10 +216,17 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Already have an account? Log in"
-            android:textColor="@color/ufs_deep_blue"
+            android:textColor="@color/white"
             android:textSize="16sp"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="24dp" />
+            android:textStyle="bold"
+            android:layout_gravity="center_horizontal"
+            android:padding="16dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="32dp" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="140dp" />
 
     </LinearLayout>
 

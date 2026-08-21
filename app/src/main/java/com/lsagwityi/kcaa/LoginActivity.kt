@@ -13,8 +13,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat.startActivity
-
+import android.text.InputType
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var loginScrollView: ScrollView
@@ -64,16 +63,25 @@ class LoginActivity : AppCompatActivity() {
             startActivity(intent)
         }
         setupSmoothInputScrolling()
+        setupPasswordToggle()
     }
     private fun setupSmoothInputScrolling() {
-        val inputFields = listOf(edtLoginEmail, edtLoginPassword
+        val inputFields = listOf(
+            edtLoginEmail,
+            edtLoginPassword
         )
 
         inputFields.forEach { editText ->
             editText.setOnFocusChangeListener { view, hasFocus ->
                 if (hasFocus) {
                     loginScrollView.postDelayed({
-                        loginScrollView.smoothScrollTo(0, view.top - 40)
+                        val scrollOffset = if (view.id == R.id.edtLoginPassword) {
+                            260
+                        } else {
+                            120
+                        }
+
+                        loginScrollView.smoothScrollTo(0, view.top - scrollOffset)
                     }, 250)
                 }
             }
@@ -137,15 +145,8 @@ class LoginActivity : AppCompatActivity() {
                     ).show()
 
                     KcaaNotificationHelper.showSafetyNotification(this@LoginActivity)
-                    val serviceIntent = Intent(this@LoginActivity, SafetyService::class.java)
-
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        startForegroundService(serviceIntent)
-                    } else {
-                        startService(serviceIntent)
-                    }
-
                     val intent = Intent(this@LoginActivity, HomeActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
                     finish()
                 } else {
@@ -170,6 +171,32 @@ class LoginActivity : AppCompatActivity() {
             }
         })
 
+    }
+    private fun setupPasswordToggle() {
+        var isPasswordVisible = false
+
+        edtLoginPassword.setOnTouchListener { view, event ->
+            val drawableEnd = 2
+
+            if (event.action == android.view.MotionEvent.ACTION_UP) {
+                val drawable = edtLoginPassword.compoundDrawables[drawableEnd]
+
+                if (drawable != null && event.rawX >= edtLoginPassword.right - drawable.bounds.width() - edtLoginPassword.paddingEnd) {
+                    isPasswordVisible = !isPasswordVisible
+
+                    edtLoginPassword.inputType = if (isPasswordVisible) {
+                        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    } else {
+                        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    }
+
+                    edtLoginPassword.setSelection(edtLoginPassword.text.length)
+                    return@setOnTouchListener true
+                }
+            }
+
+            false
+        }
     }
     private fun requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

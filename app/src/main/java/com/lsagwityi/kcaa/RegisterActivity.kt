@@ -10,6 +10,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
+import android.text.InputType
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -52,6 +53,7 @@ class RegisterActivity : AppCompatActivity() {
             finish()
         }
         setupSmoothInputScrolling()
+        setupPasswordToggles()
 
         edtStudentEmail.addTextChangedListener(object : TextWatcher {
 
@@ -72,17 +74,84 @@ class RegisterActivity : AppCompatActivity() {
         })
     }
     private fun setupSmoothInputScrolling() {
-        val inputFields = listOf(edtName, edtSurname, edtStudentNumber, edtStudentEmail,
-            edtIdNumber, edtLocation, edtPassword, edtConfirmPassword
+        val inputFields = listOf(
+            edtName,
+            edtSurname,
+            edtStudentNumber,
+            edtStudentEmail,
+            edtIdNumber,
+            edtLocation,
+            edtPassword,
+            edtConfirmPassword
         )
+
         inputFields.forEach { editText ->
             editText.setOnFocusChangeListener { view, hasFocus ->
                 if (hasFocus) {
                     registerScrollView.postDelayed({
-                        registerScrollView.smoothScrollTo(0, view.top - 40)
-                    }, 250)
+                        val scrollOffset = if (
+                            view.id == R.id.edtPassword ||
+                            view.id == R.id.edtConfirmPassword
+                        ) {
+                            420
+                        } else {
+                            140
+                        }
+
+                        registerScrollView.smoothScrollTo(0, view.top - scrollOffset)
+                    }, 300)
                 }
             }
+        }
+    }
+    private fun setupPasswordToggles() {
+        var isPasswordVisible = false
+        var isConfirmPasswordVisible = false
+
+        edtPassword.setOnTouchListener { view, event ->
+            val drawableEnd = 2
+
+            if (event.action == android.view.MotionEvent.ACTION_UP) {
+                val drawable = edtPassword.compoundDrawables[drawableEnd]
+
+                if (drawable != null && event.rawX >= edtPassword.right - drawable.bounds.width() - edtPassword.paddingEnd) {
+                    isPasswordVisible = !isPasswordVisible
+
+                    edtPassword.inputType = if (isPasswordVisible) {
+                        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    } else {
+                        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    }
+
+                    edtPassword.setSelection(edtPassword.text.length)
+                    return@setOnTouchListener true
+                }
+            }
+
+            false
+        }
+
+        edtConfirmPassword.setOnTouchListener { view, event ->
+            val drawableEnd = 2
+
+            if (event.action == android.view.MotionEvent.ACTION_UP) {
+                val drawable = edtConfirmPassword.compoundDrawables[drawableEnd]
+
+                if (drawable != null && event.rawX >= edtConfirmPassword.right - drawable.bounds.width() - edtConfirmPassword.paddingEnd) {
+                    isConfirmPasswordVisible = !isConfirmPasswordVisible
+
+                    edtConfirmPassword.inputType = if (isConfirmPasswordVisible) {
+                        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    } else {
+                        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    }
+
+                    edtConfirmPassword.setSelection(edtConfirmPassword.text.length)
+                    return@setOnTouchListener true
+                }
+            }
+
+            false
         }
     }
     private fun registerStudent() {
@@ -238,5 +307,6 @@ class RegisterActivity : AppCompatActivity() {
                 ).show()
             }
         })
+
     }
 }

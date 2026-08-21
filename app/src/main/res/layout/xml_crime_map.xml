@@ -4,90 +4,90 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/ufs_light_blue"
+    android:background="@color/kcaa_secondary"
     android:padding="24dp">
 
     <TextView
         android:id="@+id/txtBackHome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="← Back to Dashboard"
-        android:textColor="@color/ufs_deep_blue"
+        android:text="Back to Dashboard"
+        android:textColor="@color/white"
         android:textSize="16sp"
         android:textStyle="bold"
+        android:padding="8dp"
         android:layout_marginTop="16dp"
-        android:layout_marginBottom="24dp" />
+        android:layout_marginBottom="20dp" />
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Crime Hotspot Map"
-        android:textColor="@color/ufs_deep_blue"
+        android:textAlignment="center"
+        android:textColor="@color/white"
         android:textSize="30sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="View risky areas before travelling"
-        android:textColor="@color/ufs_cool_grey"
-        android:textSize="16sp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="16dp" />
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Tap a hotspot marker to view safety advice for that area."
-        android:textColor="@color/ufs_deep_blue"
+        android:textColor="@color/kcaa_text_dark"
         android:textSize="14sp"
+        android:background="@drawable/bg_kcaa_card"
+        android:padding="12dp"
         android:layout_marginBottom="12dp" />
 
     <org.osmdroid.views.MapView
         android:id="@+id/osmMap"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:background="@color/kcaa_card" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:background="@color/white"
+        android:background="@drawable/bg_kcaa_card"
         android:padding="12dp"
         android:layout_marginTop="10dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="● High"
-            android:textColor="@color/ufs_cherry"
+            android:text="High"
+            android:textColor="@color/kcaa_accent"
             android:textStyle="bold"
-            android:layout_marginEnd="18dp" />
+            android:layout_marginEnd="24dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="● Medium"
+            android:text="Medium"
             android:textColor="#F59E0B"
             android:textStyle="bold"
-            android:layout_marginEnd="18dp" />
+            android:layout_marginEnd="24dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="● Low"
+            android:text="Low"
             android:textColor="#22C55E"
             android:textStyle="bold" />
 
     </LinearLayout>
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Safety notice: Hotspot areas are based on reported or verified incidents. If you feel unsafe, use the Panic Button immediately."
-        android:textColor="@color/ufs_deep_blue"
+        android:textColor="@color/kcaa_text_dark"
         android:textSize="13sp"
         android:lineSpacingExtra="4dp"
-        android:background="@color/white"
+        android:background="@drawable/bg_kcaa_card"
         android:padding="12dp"
         android:layout_marginTop="10dp" />
 

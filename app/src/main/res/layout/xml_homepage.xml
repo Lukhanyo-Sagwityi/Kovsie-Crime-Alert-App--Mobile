@@ -3,71 +3,196 @@
     android:id="@+id/homeScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ufs_light_blue"
-    android:fillViewport="true">
+    android:background="@color/kcaa_secondary"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:paddingBottom="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="720dp"
         android:orientation="vertical"
         android:padding="24dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="KCAA SAFETY"
-            android:textColor="@color/ufs_deep_blue"
-            android:textSize="24sp"
+            android:text="KCAA"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="34sp"
             android:textStyle="bold"
-            android:layout_marginTop="24dp" />
+            android:layout_marginTop="28dp" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Student Dashboard"
-            android:textColor="@color/ufs_cool_grey"
-            android:textSize="16sp"
+            android:text="KOVSIE Crime Alert Application"
+            android:textAlignment="center"
+            android:textColor="@color/kcaa_border"
+            android:textSize="14sp"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="28dp" />
 
         <TextView
             android:id="@+id/txtWelcome"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Welcome back"
-            android:textColor="@color/ufs_deep_blue"
-            android:textSize="28sp"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textSize="24sp"
             android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="6dp" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Choose what you would like to do"
-            android:textColor="@color/ufs_cool_grey"
-            android:textSize="16sp"
+            android:text="Your campus safety tools are ready."
+            android:textAlignment="center"
+            android:textColor="@color/kcaa_border"
+            android:textSize="15sp"
             android:layout_marginBottom="24dp" />
 
-        <Button
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_kcaa_card"
+            android:elevation="8dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:layout_marginBottom="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Emergency Panic Alert"
+                android:textAlignment="center"
+                android:textColor="@color/kcaa_text_dark"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Send your current location to campus security when you are in danger."
+                android:textAlignment="center"
+                android:textColor="@color/kcaa_text_muted"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginBottom="22dp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPanic"
+                android:layout_width="210dp"
+                android:layout_height="210dp"
+                android:text="SEND\nALERT"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_kcaa_panic_circle" />
+
+            <TextView
+                android:id="@+id/txtSafetyStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Safety Monitoring: Active"
+                android:textAlignment="center"
+                android:textColor="@color/kcaa_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginTop="22dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="18dp">
+
+            <LinearLayout
+                android:id="@+id/cardEmergencyServices"
+                android:layout_width="0dp"
+                android:layout_height="150dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/bg_kcaa_card"
+                android:padding="14dp"
+                android:elevation="8dp"
+                android:layout_marginEnd="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Emergency Services"
+                    android:textAlignment="center"
+                    android:textColor="@color/kcaa_text_dark"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Call 112 for urgent emergency help."
+                    android:textAlignment="center"
+                    android:textColor="@color/kcaa_text_muted"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardCampusSecurity"
+                android:layout_width="0dp"
+                android:layout_height="150dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/bg_kcaa_card"
+                android:padding="14dp"
+                android:elevation="8dp"
+                android:layout_marginStart="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Campus Security"
+                    android:textAlignment="center"
+                    android:textColor="@color/kcaa_text_dark"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Use panic alert to notify campus security."
+                    android:textAlignment="center"
+                    android:textColor="@color/kcaa_text_muted"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnCrimeMap"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Crime Hotspot Map"
+            android:text="Open Crime Hotspot Map"
             android:textAllCaps="false"
             android:textColor="@color/white"
+            android:textSize="16sp"
             android:textStyle="bold"
-            android:backgroundTint="@color/ufs_deep_blue"
-            android:layout_marginBottom="14dp" />
-
-        <Button
-            android:id="@+id/btnPanic"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="Panic Button"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:backgroundTint="@color/ufs_cherry"
+            android:background="@drawable/bg_kcaa_primary_button"
             android:layout_marginBottom="14dp" />
 
         <TextView
@@ -75,11 +200,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Log out"
-            android:textColor="@color/ufs_cherry"
+            android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp" />
+            android:padding="16dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="32dp" />
 
     </LinearLayout>
 

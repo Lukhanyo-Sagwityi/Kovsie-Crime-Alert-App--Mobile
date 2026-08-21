@@ -1,11 +1,16 @@
 package com.lsagwityi.kcaa
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 
 class HomeActivity : AppCompatActivity() {
 
@@ -13,6 +18,8 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var btnPanic: Button
     private lateinit var txtWelcome: TextView
     private lateinit var txtLogout: TextView
+
+    private val locationPermissionRequestCode = 5001
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,8 +36,6 @@ class HomeActivity : AppCompatActivity() {
             return
         }
 
-        startSafetyService()
-
         setContentView(R.layout.xml_homepage)
 
         btnCrimeMap = findViewById(R.id.btnCrimeMap)
@@ -39,8 +44,9 @@ class HomeActivity : AppCompatActivity() {
         txtWelcome = findViewById(R.id.txtWelcome)
 
         val studentName = sharedPreferences.getString("studentName", "Student")
-
         txtWelcome.text = "Welcome back, $studentName"
+
+        requestLocationPermissionThenStartService()
 
         btnCrimeMap.setOnClickListener {
             val intent = Intent(this, CrimeMapActivity::class.java)
@@ -67,13 +73,69 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
-    private fun startSafetyService() {
-        val serviceIntent = Intent(this, SafetyService::class.java)
+    private fun requestLocationPermissionThenStartService() {
+        val fineLocationGranted = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(serviceIntent)
+        val coarseLocationGranted = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (fineLocationGranted || coarseLocationGranted) {
+            startSafetyServiceSafely()
         } else {
-            startService(serviceIntent)
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ),
+                locationPermissionRequestCode
+            )
+        }
+    }
+
+    private fun startSafetyServiceSafely() {
+        try {
+            val serviceIntent = Intent(this, SafetyService::class.java)
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startForegroundService(serviceIntent)
+            } else {
+                startService(serviceIntent)
+            }
+        } catch (exception: SecurityException) {
+            Toast.makeText(
+                this,
+                "Location permission is needed for hotspot safety alerts.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        if (requestCode == locationPermissionRequestCode) {
+            val permissionGranted = grantResults.isNotEmpty() &&
+                    grantResults.any { it == PackageManager.PERMISSION_GRANTED }
+
+            if (permissionGranted) {
+                startSafetyServiceSafely()
+            } else {
+                Toast.makeText(
+                    this,
+                    "Location permission is needed for hotspot safety alerts.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
         }
     }
 }
