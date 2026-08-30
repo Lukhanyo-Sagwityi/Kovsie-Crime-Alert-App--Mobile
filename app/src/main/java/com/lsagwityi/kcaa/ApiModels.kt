@@ -16,11 +16,14 @@ data class LoginStudentRequest(
 )
 
 data class AuthResponse(
+    val message: String,
     val token: String,
-    val userId: Int,
-    val email: String,
-    val role: String,
-    val fullName: String
+    val studentId: Int,
+    val studentNumber: String,
+    val firstName: String,
+    val surname: String,
+    val studentEmail: String,
+    val residenceLocation: String
 )
 
 data class CreatePanicAlertRequest(

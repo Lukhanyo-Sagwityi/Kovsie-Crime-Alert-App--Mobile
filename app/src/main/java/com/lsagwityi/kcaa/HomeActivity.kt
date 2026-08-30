@@ -3,9 +3,11 @@ package com.lsagwityi.kcaa
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -14,10 +16,16 @@ import androidx.core.content.ContextCompat
 
 class HomeActivity : AppCompatActivity() {
 
-    private lateinit var btnCrimeMap: Button
     private lateinit var btnPanic: Button
     private lateinit var txtWelcome: TextView
     private lateinit var txtLogout: TextView
+    private lateinit var txtSafetyStatus: TextView
+
+    private lateinit var cardEmergencyServices: LinearLayout
+    private lateinit var cardCampusSecurity: LinearLayout
+    private lateinit var cardCrimeMap: LinearLayout
+    private lateinit var navMap: LinearLayout
+    private lateinit var navProfile: LinearLayout
 
     private val locationPermissionRequestCode = 5001
 
@@ -38,23 +46,52 @@ class HomeActivity : AppCompatActivity() {
 
         setContentView(R.layout.xml_homepage)
 
-        btnCrimeMap = findViewById(R.id.btnCrimeMap)
         btnPanic = findViewById(R.id.btnPanic)
-        txtLogout = findViewById(R.id.txtLogout)
         txtWelcome = findViewById(R.id.txtWelcome)
+        txtLogout = findViewById(R.id.txtLogout)
+        txtSafetyStatus = findViewById(R.id.txtSafetyStatus)
+
+        cardEmergencyServices = findViewById(R.id.cardEmergencyServices)
+        cardCampusSecurity = findViewById(R.id.cardCampusSecurity)
+        cardCrimeMap = findViewById(R.id.cardCrimeMap)
+        navMap = findViewById(R.id.navMap)
+        navProfile = findViewById(R.id.navProfile)
 
         val studentName = sharedPreferences.getString("studentName", "Student")
         txtWelcome.text = "Welcome back, $studentName"
+        txtSafetyStatus.text = "Safety Monitoring Active"
 
         requestLocationPermissionThenStartService()
 
-        btnCrimeMap.setOnClickListener {
-            val intent = Intent(this, CrimeMapActivity::class.java)
+        btnPanic.setOnClickListener {
+            val intent = Intent(this, PanicActivity::class.java)
             startActivity(intent)
         }
 
-        btnPanic.setOnClickListener {
-            val intent = Intent(this, PanicActivity::class.java)
+        cardCrimeMap.setOnClickListener {
+            openCrimeMap()
+        }
+
+        navMap.setOnClickListener {
+            openCrimeMap()
+        }
+
+        cardEmergencyServices.setOnClickListener {
+            val intent = Intent(Intent.ACTION_DIAL)
+            intent.data = Uri.parse("tel:10111")
+            startActivity(intent)
+        }
+
+        cardCampusSecurity.setOnClickListener {
+            Toast.makeText(
+                this,
+                "Campus security contact will be added here.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+
+        navProfile.setOnClickListener {
+            val intent = Intent(this, ProfileActivity::class.java)
             startActivity(intent)
         }
 
@@ -71,6 +108,11 @@ class HomeActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+    }
+
+    private fun openCrimeMap() {
+        val intent = Intent(this, CrimeMapActivity::class.java)
+        startActivity(intent)
     }
 
     private fun requestLocationPermissionThenStartService() {

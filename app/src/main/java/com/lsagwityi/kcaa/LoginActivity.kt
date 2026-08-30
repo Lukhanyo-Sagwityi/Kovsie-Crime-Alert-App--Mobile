@@ -129,13 +129,19 @@ class LoginActivity : AppCompatActivity() {
 
                     val sharedPreferences = getSharedPreferences("KCAA_PREFS", MODE_PRIVATE)
 
+                    val fullName = "${loginResponse.firstName} ${loginResponse.surname}"
+
                     sharedPreferences.edit()
                         .putBoolean("isLoggedIn", true)
                         .putString("authToken", loginResponse.token)
-                        .putInt("studentId", loginResponse.userId)
-                        .putString("registeredEmail", loginResponse.email)
-                        .putString("studentName", loginResponse.fullName)
-                        .putString("studentRole", loginResponse.role)
+                        .putInt("studentId", loginResponse.studentId)
+                        .putString("registeredEmail", loginResponse.studentEmail)
+                        .putString("studentName", fullName)
+                        .putString("firstName", loginResponse.firstName)
+                        .putString("surname", loginResponse.surname)
+                        .putString("studentNumber", loginResponse.studentNumber)
+                        .putString("residenceLocation", loginResponse.residenceLocation)
+                        .putString("studentRole", "Student")
                         .commit()
 
                     Toast.makeText(

@@ -1,213 +1,384 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/homeScrollView"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/homeRootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/kcaa_secondary"
-    android:fillViewport="true"
-    android:clipToPadding="false"
-    android:paddingBottom="24dp">
+    android:orientation="vertical"
+    android:background="@color/kcaa_secondary">
+
+    <ScrollView
+        android:id="@+id/homeScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_kcaa_header"
+                android:gravity="center_horizontal"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingTop="34dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="KCAA"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="KOVSIE Crime Alert Application"
+                    android:textAlignment="center"
+                    android:textColor="@color/kcaa_border"
+                    android:textSize="14sp"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:id="@+id/txtWelcome"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Welcome back"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="22dp" />
+
+                <TextView
+                    android:id="@+id/txtSafetyStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Safety Monitoring Active"
+                    android:textAlignment="center"
+                    android:textColor="@color/kcaa_border"
+                    android:textSize="14sp"
+                    android:layout_marginTop="6dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="24dp">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPanic"
+                    android:layout_width="210dp"
+                    android:layout_height="210dp"
+                    android:text="SEND\nALERT"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="25sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_kcaa_panic_circle"
+                    android:layout_marginTop="-86dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Press only when you are in immediate danger."
+                    android:textAlignment="center"
+                    android:textColor="@color/kcaa_border"
+                    android:textSize="14sp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="20dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="3"
+                    android:baselineAligned="false">
+
+                    <LinearLayout
+                        android:id="@+id/cardEmergencyServices"
+                        android:layout_width="0dp"
+                        android:layout_height="142dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_kcaa_small_card"
+                        android:padding="10dp"
+                        android:elevation="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:layout_marginEnd="8dp">
+
+                        <ImageView
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:src="@drawable/ic_emergency_services"
+                            android:contentDescription="Emergency services icon"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Emergency"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_dark"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Services"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_dark"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Call 10111"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_muted"
+                            android:textSize="11sp"
+                            android:layout_marginTop="4dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardCampusSecurity"
+                        android:layout_width="0dp"
+                        android:layout_height="142dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_kcaa_small_card"
+                        android:padding="10dp"
+                        android:elevation="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="4dp">
+
+                        <ImageView
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:src="@drawable/ic_security"
+                            android:contentDescription="Campus security icon"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Campus"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_dark"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Security"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_dark"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Call campus"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_muted"
+                            android:textSize="11sp"
+                            android:layout_marginTop="4dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardCrimeMap"
+                        android:layout_width="0dp"
+                        android:layout_height="142dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_kcaa_small_card"
+                        android:padding="10dp"
+                        android:elevation="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:layout_marginStart="8dp">
+
+                        <ImageView
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:src="@drawable/ic_map"
+                            android:contentDescription="Crime map icon"
+                            android:layout_marginBottom="8dp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Crime"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_dark"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Map"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_dark"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="View hotspots"
+                            android:textAlignment="center"
+                            android:textColor="@color/kcaa_text_muted"
+                            android:textSize="11sp"
+                            android:layout_marginTop="4dp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Panic alert and hotspot monitoring remain active while you are logged in."
+                    android:textAlignment="center"
+                    android:textColor="@color/kcaa_border"
+                    android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginTop="22dp" />
+
+                <TextView
+                    android:id="@+id/txtLogout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Log out"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:padding="16dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="12dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
 
     <LinearLayout
+        android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="720dp"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="KCAA"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="34sp"
-            android:textStyle="bold"
-            android:layout_marginTop="28dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="KOVSIE Crime Alert Application"
-            android:textAlignment="center"
-            android:textColor="@color/kcaa_border"
-            android:textSize="14sp"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="28dp" />
-
-        <TextView
-            android:id="@+id/txtWelcome"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Welcome back"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="6dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Your campus safety tools are ready."
-            android:textAlignment="center"
-            android:textColor="@color/kcaa_border"
-            android:textSize="15sp"
-            android:layout_marginBottom="24dp" />
+        android:layout_height="76dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/bg_kcaa_bottom_nav"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:elevation="12dp"
+        android:weightSum="3">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_kcaa_card"
-            android:elevation="8dp"
-            android:gravity="center"
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="24dp"
-            android:layout_marginBottom="18dp">
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_home"
+                android:contentDescription="Home icon" />
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Emergency Panic Alert"
-                android:textAlignment="center"
-                android:textColor="@color/kcaa_text_dark"
-                android:textSize="21sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Send your current location to campus security when you are in danger."
-                android:textAlignment="center"
-                android:textColor="@color/kcaa_text_muted"
-                android:textSize="14sp"
-                android:lineSpacingExtra="3dp"
-                android:layout_marginBottom="22dp" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnPanic"
-                android:layout_width="210dp"
-                android:layout_height="210dp"
-                android:text="SEND\nALERT"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="25sp"
-                android:textStyle="bold"
-                android:background="@drawable/bg_kcaa_panic_circle" />
-
-            <TextView
-                android:id="@+id/txtSafetyStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Safety Monitoring: Active"
-                android:textAlignment="center"
+                android:text="Home"
                 android:textColor="@color/kcaa_primary"
-                android:textSize="15sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
-                android:layout_marginTop="22dp" />
+                android:layout_marginTop="2dp" />
 
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="18dp">
+            android:id="@+id/navMap"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
 
-            <LinearLayout
-                android:id="@+id/cardEmergencyServices"
-                android:layout_width="0dp"
-                android:layout_height="150dp"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@drawable/bg_kcaa_card"
-                android:padding="14dp"
-                android:elevation="8dp"
-                android:layout_marginEnd="8dp">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_map"
+                android:contentDescription="Map icon" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Emergency Services"
-                    android:textAlignment="center"
-                    android:textColor="@color/kcaa_text_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Call 112 for urgent emergency help."
-                    android:textAlignment="center"
-                    android:textColor="@color/kcaa_text_muted"
-                    android:textSize="13sp"
-                    android:lineSpacingExtra="3dp" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/cardCampusSecurity"
-                android:layout_width="0dp"
-                android:layout_height="150dp"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@drawable/bg_kcaa_card"
-                android:padding="14dp"
-                android:elevation="8dp"
-                android:layout_marginStart="8dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Campus Security"
-                    android:textAlignment="center"
-                    android:textColor="@color/kcaa_text_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Use panic alert to notify campus security."
-                    android:textAlignment="center"
-                    android:textColor="@color/kcaa_text_muted"
-                    android:textSize="13sp"
-                    android:lineSpacingExtra="3dp" />
-
-            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Map"
+                android:textColor="@color/kcaa_text_muted"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp" />
 
         </LinearLayout>
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnCrimeMap"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="Open Crime Hotspot Map"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:background="@drawable/bg_kcaa_primary_button"
-            android:layout_marginBottom="14dp" />
+        <LinearLayout
+            android:id="@+id/navProfile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
-            android:id="@+id/txtLogout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Log out"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_gravity="center_horizontal"
-            android:padding="16dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="32dp" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_profile"
+                android:contentDescription="Profile icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Profile"
+                android:textColor="@color/kcaa_text_muted"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
-</ScrollView>
+</LinearLayout>
