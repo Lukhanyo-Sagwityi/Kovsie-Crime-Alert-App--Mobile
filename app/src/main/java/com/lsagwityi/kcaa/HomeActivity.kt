@@ -47,7 +47,6 @@ class HomeActivity : AppCompatActivity() {
         setContentView(R.layout.xml_homepage)
 
         btnPanic = findViewById(R.id.btnPanic)
-        txtWelcome = findViewById(R.id.txtWelcome)
         txtLogout = findViewById(R.id.txtLogout)
         txtSafetyStatus = findViewById(R.id.txtSafetyStatus)
 
@@ -58,7 +57,6 @@ class HomeActivity : AppCompatActivity() {
         navProfile = findViewById(R.id.navProfile)
 
         val studentName = sharedPreferences.getString("studentName", "Student")
-        txtWelcome.text = "Welcome back, $studentName"
         txtSafetyStatus.text = "Safety Monitoring Active"
 
         requestLocationPermissionThenStartService()
@@ -83,11 +81,9 @@ class HomeActivity : AppCompatActivity() {
         }
 
         cardCampusSecurity.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Campus security contact will be added here.",
-                Toast.LENGTH_LONG
-            ).show()
+            val intent2 = Intent(Intent.ACTION_DIAL)
+            intent2.data= Uri.parse("tel:+27 58 718 5001")
+            startActivity(intent2)
         }
 
         navProfile.setOnClickListener {

@@ -5,10 +5,10 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.appbar.MaterialToolbar
 
 class ProfileActivity : AppCompatActivity() {
-
-    private lateinit var txtBackHome: TextView
+    private lateinit var toolbar: MaterialToolbar
     private lateinit var txtProfileInitials: TextView
     private lateinit var txtProfileName: TextView
     private lateinit var txtProfileEmail: TextView
@@ -35,7 +35,6 @@ class ProfileActivity : AppCompatActivity() {
 
         setContentView(R.layout.xml_profile)
 
-        txtBackHome = findViewById(R.id.txtBackHome)
         txtProfileInitials = findViewById(R.id.txtProfileInitials)
         txtProfileName = findViewById(R.id.txtProfileName)
         txtProfileEmail = findViewById(R.id.txtProfileEmail)
@@ -67,8 +66,10 @@ class ProfileActivity : AppCompatActivity() {
         txtProfileSafetyStatus.text = "Safety Monitoring: Active"
         txtProfileInitials.text = getInitials(displayName)
 
-        txtBackHome.setOnClickListener {
-            finish()
+        toolbar=findViewById<MaterialToolbar>(R.id.toolbar)
+
+        toolbar.setNavigationOnClickListener {
+            navigateToDashboard()
         }
 
         btnProfileLogout.setOnClickListener {
@@ -84,6 +85,12 @@ class ProfileActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+    }
+    private fun navigateToDashboard(){
+        val intent = Intent(this, HomeActivity::class.java)
+        intent.flags= Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        startActivity(intent)
+        finish()
     }
 
     private fun getInitials(fullName: String): String {

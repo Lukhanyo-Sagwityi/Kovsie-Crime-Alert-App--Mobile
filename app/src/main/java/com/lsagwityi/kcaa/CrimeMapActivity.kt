@@ -12,6 +12,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.material.appbar.MaterialToolbar
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -22,7 +23,7 @@ import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
 
 class CrimeMapActivity : AppCompatActivity() {
 
-    private lateinit var txtBackHome: TextView
+    private lateinit var toolbar: MaterialToolbar
     private lateinit var osmMap: MapView
     private lateinit var myLocationOverlay: MyLocationNewOverlay
 
@@ -53,15 +54,22 @@ class CrimeMapActivity : AppCompatActivity() {
 
         setContentView(R.layout.xml_crime_map)
 
-        txtBackHome = findViewById(R.id.txtBackHome)
         osmMap = findViewById(R.id.osmMap)
 
-        txtBackHome.setOnClickListener {
-            finish()
+        toolbar=findViewById<MaterialToolbar>(R.id.toolbar)
+
+        toolbar.setNavigationOnClickListener {
+            navigateToDashboard()
         }
 
         setupMap()
         loadHotspotsFromApi()
+    }
+    private fun navigateToDashboard(){
+        val intent = Intent(this, HomeActivity::class.java)
+        intent.flags= Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        startActivity(intent)
+        finish()
     }
 
     private fun setupMap() {
@@ -221,14 +229,11 @@ class CrimeMapActivity : AppCompatActivity() {
 
         return results[0]
     }
-
     private fun checkNearbyHotspots(
         userLatitude: Double,
         userLongitude: Double,
         hotspots: List<ApiHotspot>
     ) {
-        val dangerRadiusMeters = 200.0
-
         val nearbyHotspot = hotspots.firstOrNull { hotspot ->
             val distance = calculateDistanceInMeters(
                 userLatitude = userLatitude,
@@ -237,7 +242,7 @@ class CrimeMapActivity : AppCompatActivity() {
                 hotspotLongitude = hotspot.longitude
             )
 
-            distance <= dangerRadiusMeters
+            distance <= hotspot.geofenceRadiusMeters
         }
 
         if (nearbyHotspot != null && !hasShownNearbyHotspotAlert) {

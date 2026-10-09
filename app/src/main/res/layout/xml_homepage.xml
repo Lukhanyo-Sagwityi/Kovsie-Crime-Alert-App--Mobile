@@ -29,34 +29,12 @@
                 android:paddingEnd="24dp"
                 android:paddingTop="34dp">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="KCAA"
-                    android:textAlignment="center"
-                    android:textColor="@color/white"
-                    android:textSize="34sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="KOVSIE Crime Alert Application"
-                    android:textAlignment="center"
-                    android:textColor="@color/kcaa_border"
-                    android:textSize="14sp"
-                    android:layout_marginTop="4dp" />
-
-                <TextView
-                    android:id="@+id/txtWelcome"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Welcome back"
-                    android:textAlignment="center"
-                    android:textColor="@color/white"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:layout_marginTop="22dp" />
+                <ImageView
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:contentDescription="KCAA logo"
+                    android:src="@drawable/kcaa"
+                    android:scaleType="fitCenter" />
 
                 <TextView
                     android:id="@+id/txtSafetyStatus"
@@ -261,16 +239,6 @@
                     </LinearLayout>
 
                 </LinearLayout>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Panic alert and hotspot monitoring remain active while you are logged in."
-                    android:textAlignment="center"
-                    android:textColor="@color/kcaa_border"
-                    android:textSize="14sp"
-                    android:lineSpacingExtra="4dp"
-                    android:layout_marginTop="22dp" />
 
                 <TextView
                     android:id="@+id/txtLogout"

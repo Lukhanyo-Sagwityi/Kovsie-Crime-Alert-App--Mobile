@@ -157,4 +157,76 @@ object KcaaNotificationHelper {
             notificationManager.createNotificationChannel(channel)
         }
     }
+    fun showStudentUpdateNotification(
+        context: Context,
+        notificationId: Int,
+        title: String,
+        message: String
+    ) {
+        createNotificationChannel(context)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val permissionGranted =
+                ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+
+            if (!permissionGranted) {
+                return
+            }
+        }
+
+        val homeIntent =
+            Intent(
+                context,
+                HomeActivity::class.java
+            )
+
+        val pendingIntent =
+            PendingIntent.getActivity(
+                context,
+                notificationId,
+                homeIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or
+                        PendingIntent.FLAG_IMMUTABLE
+            )
+
+        val notification =
+            NotificationCompat.Builder(
+                context,
+                CHANNEL_ID
+            )
+                .setSmallIcon(
+                    R.mipmap.ic_launcher
+                )
+                .setContentTitle(
+                    title
+                )
+                .setContentText(
+                    message
+                )
+                .setStyle(
+                    NotificationCompat.BigTextStyle()
+                        .bigText(message)
+                )
+                .setPriority(
+                    NotificationCompat.PRIORITY_HIGH
+                )
+                .setContentIntent(
+                    pendingIntent
+                )
+                .setAutoCancel(true)
+                .build()
+
+        val notificationManager =
+            context.getSystemService(
+                Context.NOTIFICATION_SERVICE
+            ) as NotificationManager
+
+        notificationManager.notify(
+            4000 + notificationId,
+            notification
+        )
+    }
 }

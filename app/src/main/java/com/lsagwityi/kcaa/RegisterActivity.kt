@@ -11,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity
 import android.text.Editable
 import android.text.TextWatcher
 import android.text.InputType
+import android.widget.CheckBox
+import androidx.appcompat.app.AlertDialog
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -25,6 +27,9 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var registerScrollView: ScrollView
     private lateinit var edtPassword: EditText
     private lateinit var edtConfirmPassword: EditText
+    private lateinit var chkTerms: CheckBox
+    private lateinit var txtViewTerms: TextView
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,7 +46,12 @@ class RegisterActivity : AppCompatActivity() {
         registerScrollView= findViewById(R.id.registerScrollView)
         edtPassword = findViewById(R.id.edtPassword)
         edtConfirmPassword = findViewById(R.id.edtConfirmPassword)
+        chkTerms = findViewById(R.id.chkTerms)
+        txtViewTerms = findViewById(R.id.txtViewTerms)
 
+        txtViewTerms.setOnClickListener {
+            showTermsAndConditions()
+        }
         btnCreateAccount.setOnClickListener {
             registerStudent()
         }
@@ -154,6 +164,48 @@ class RegisterActivity : AppCompatActivity() {
             false
         }
     }
+    private fun showTermsAndConditions() {
+        AlertDialog.Builder(this)
+            .setTitle("KCAA Terms & Conditions")
+            .setMessage(
+                """
+            Version 1.0
+
+            1. Purpose
+
+            KCAA is a campus safety application designed to help students access safety-related services, submit incident reports, and use emergency features.
+
+            2. Account Information
+
+            You agree to provide accurate student and contact information when creating your account.
+
+            3. Emergency and Panic Alerts
+
+            Panic and emergency features should only be used when assistance is genuinely required. Misuse may interfere with legitimate emergency responses.
+
+            4. Location Information
+
+            Some KCAA safety features may use your location where permission has been granted. Location information is used to support relevant safety functionality.
+
+            5. Incident Reports
+
+            Information submitted through incident reports should be accurate to the best of your knowledge.
+
+            6. Privacy
+
+            Personal information collected by KCAA will be used for the operation of the application and campus safety services, subject to applicable institutional policies and privacy requirements.
+
+            7. Acceptance
+
+            By accepting these Terms & Conditions, you confirm that you have read and agreed to these terms.
+            """.trimIndent()
+            )
+            .setNegativeButton("Close", null)
+            .setPositiveButton("I Agree") { _, _ ->
+                chkTerms.isChecked = true
+            }
+            .show()
+    }
     private fun registerStudent() {
         val name = edtName.text.toString().trim()
         val surname = edtSurname.text.toString().trim()
@@ -255,6 +307,15 @@ class RegisterActivity : AppCompatActivity() {
             edtConfirmPassword.requestFocus()
             return
         }
+        if (!chkTerms.isChecked) {
+            Toast.makeText(
+                this,
+                "Please read and accept the Terms & Conditions before creating your account.",
+                Toast.LENGTH_LONG
+            ).show()
+
+            return
+        }
 
         btnCreateAccount.isEnabled = false
 
@@ -265,7 +326,9 @@ class RegisterActivity : AppCompatActivity() {
             studentEmail = studentEmail,
             idNumber = idNumber,
             residenceLocation = location,
-            password = password
+            password = password,
+            termsAccepted = true,
+            termsVersion = "1.0"
         )
 
         ApiClient.apiService.registerStudent(request).enqueue(object : retrofit2.Callback<Any> {

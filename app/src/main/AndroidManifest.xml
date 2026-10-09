@@ -14,12 +14,11 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/kcaa"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/kcaa"
         android:supportsRtl="true"
-        android:theme="@style/Theme.KCAA"
-        android:usesCleartextTraffic="true">
+        android:theme="@style/Theme.KCAA">
 
         <activity
             android:name=".RegisterActivity"
@@ -49,8 +48,15 @@
             android:name=".SafetyService"
             android:exported="false"
             android:foregroundServiceType="location" />
+        <service
+            android:name=".PanicTrackingService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
         <activity
             android:name=".ProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ChangePasswordActivity"
             android:exported="false" />
     </application>
 
